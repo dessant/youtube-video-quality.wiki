@@ -47,6 +47,7 @@ yarn build:prod:zip:all
 
 # build for a specific browser
 # yarn build:prod:zip:chrome
+# yarn build:prod:zip:edge
 # yarn build:prod:zip:firefox
 # yarn build:prod:zip:opera
 ```
