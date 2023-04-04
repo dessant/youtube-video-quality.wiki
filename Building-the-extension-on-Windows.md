@@ -1,26 +1,26 @@
-This guide has been tested on Windows 10 64-bit, version 1803,
+This guide has been tested on Windows 10 Pro 64-bit, version 22H2,
 with Command Prompt and PowerShell.
 
 ## Preparing the Environment
 
-The build dependencies can be installed with Chocolatey, follow
-[this](https://chocolatey.org/install) guide to set it up.
-Alternatively, download and install the listed dependencies
-from their official sources.
+The build dependencies can be installed with winget, follow
+[this](https://learn.microsoft.com/en-us/windows/package-manager/winget/)
+guide to set it up. Alternatively, download and install
+the listed dependencies from their official sources.
 
-Open the console as an administrator, install
-Git, Node.js and Yarn with Chocolatey.
+Open the console as the current user, install
+Git and Node.js with winget.
 
 ```shell
-choco install git -y --version 2.24.1.2
-choco install nodejs-lts -y --version 12.13.1
-choco install yarn --ignore-dependencies -y --version 1.21.1
+winget install -e -s winget --id Git.Git
+winget install -e -s winget --id OpenJS.NodeJS.LTS --version 18.15.0
 ```
 
-Open the console as the current user, check the installed build dependencies.
+Close and reopen the console as the current user,
+check the installed build dependencies.
 
 ```shell
-git --version && node --version && yarn --version
+git --version && node --version
 ```
 
 ## Building the Extension
@@ -29,7 +29,7 @@ The build process consists of cloning the repository,
 installing the dependencies, and building the extension.
 
 Open the console as the current user,
-build the extension for the intended browsers.
+build the extension for the intended browser.
 
 ```shell
 # clone repository (replace <version>)
@@ -37,16 +37,16 @@ git clone --depth 1 --branch v<version> https://github.com/dessant/youtube-video
 cd youtube-video-quality
 
 # install dependencies
-yarn
+npm install --legacy-peer-deps
 
-# build for all supported browsers
-yarn build:prod:zip:all
+# build for Chrome
+npm run build:prod:zip:chrome
 
-# build for a specific browser
-# yarn build:prod:zip:chrome
-# yarn build:prod:zip:edge
-# yarn build:prod:zip:firefox
-# yarn build:prod:zip:opera
+# build for Edge
+npm run build:prod:zip:edge
+
+# build for Firefox
+npm run build:prod:zip:firefox
 ```
 
 The extension will be in the `artifacts\<browser>` folder.
