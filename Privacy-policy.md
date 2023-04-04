@@ -1,1 +1,1 @@
-The extension does not collect or transmit personal information.
+The developer does not collect any personal data from this extension.
