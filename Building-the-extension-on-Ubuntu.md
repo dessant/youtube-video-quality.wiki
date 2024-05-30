@@ -10,7 +10,7 @@ Open the console, install Git and nvm.
 ```shell
 sudo apt-get update && sudo apt-get install -y build-essential git
 
-wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 source ~/.bashrc
 ```
 
@@ -32,7 +32,7 @@ Open the console, build the extension for the intended browser.
 git clone --depth 1 --branch v<version> https://github.com/dessant/youtube-video-quality.git
 cd youtube-video-quality
 
-# install Node.js
+# install Node.js version specified in .nvmrc
 nvm install
 
 # install dependencies
