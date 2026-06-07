@@ -1,4 +1,8 @@
-This guide has been tested on Ubuntu 22.04, with Bash.
+This guide has been tested in the following environment:
+
+* Operating system: Ubuntu 24.04
+* CPU architecture: x64
+* CLI: Bash
 
 ## Preparing the Environment
 
@@ -10,7 +14,7 @@ Open the console, install Git and nvm.
 ```shell
 sudo apt-get update && sudo apt-get install -y build-essential git
 
-wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
 source ~/.bashrc
 ```
 
@@ -36,7 +40,7 @@ cd youtube-video-quality
 nvm install
 
 # install dependencies
-npm install --legacy-peer-deps
+npm ci
 
 # build for Chrome
 npm run build:prod:zip:chrome
